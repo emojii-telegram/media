@@ -335,5 +335,30 @@
         "id": "6b16ec97d2b93f464cf058c3"
       }
     ]
+  },
+  {
+    "run": "2026-12-08T17:03:26.615Z",
+    "posts": [
+      {
+        "due": "2026-12-11T10:00:00.000Z",
+        "ch": "tiktok",
+        "video": "pov-emojii-19.mp4",
+        "text": "🎁 отметь того, кто в чате первый начал дарить эмодзи\n\nа у вас в чате кто дарит больше всех? пишите в коммах 👇 #рекомендации #юмор #мем #pov #telegram #эмодзи #emojii",
+        "id": "6b18385ddb0248932938a346"
+      },
+      {
+        "due": "2026-12-11T16:00:00.000Z",
+        "ch": "tiktok",
+        "video": "pov-emojii-20.mp4",
+        "text": "🥀 вопрос, после которого ты пересматриваешь все свои статусы\n\nа кому бы вы не смогли ответить на этот вопрос? пишите в коммах 👇 #рекомендации #юмор #мем #pov #телеграм #статус #emojii",
+        "id": "6b18385e35476d35ec935b7e"
+      },
+      {
+        "due": "2026-12-11T15:37:00.000Z",
+        "ch": "x",
+        "text": "the group chat has 47 unread messages and all of them are someone sending a single 😭 with no context. at this point that's a complete sentence. friday. no notes",
+        "id": "6b18385efee24bcc84de2a05"
+      }
+    ]
   }
 ]
