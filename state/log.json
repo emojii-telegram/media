@@ -438,5 +438,22 @@
         "id": "6b1efcdcbee0e9daae002004"
       }
     ]
+  },
+  {
+    "run": "2026-12-14T23:12:52.964Z",
+    "posts": [
+      {
+        "due": "2026-12-17T10:21:00.000Z",
+        "ch": "x",
+        "text": "set my telegram status to an animated emoji. three people asked if i'm ok. the animation was doing exactly what it was supposed to do",
+        "id": "6b2077f4ac21d036a8c4955a"
+      },
+      {
+        "due": "2026-12-18T16:08:00.000Z",
+        "ch": "x",
+        "text": "sent a friend an animated emoji today. they replied with a single 🙂 which in our group chat means they're deeply moved. #emojii",
+        "id": "6b2077f4ac21d036a8c4955c"
+      }
+    ]
   }
 ]
