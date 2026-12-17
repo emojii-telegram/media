@@ -466,5 +466,22 @@
         "id": "6b21e94c5737ad86445ab8f4"
       }
     ]
+  },
+  {
+    "run": "2026-12-17T11:52:41.303Z",
+    "posts": [
+      {
+        "due": "2026-12-17T16:43:00.000Z",
+        "ch": "x",
+        "text": "the red heart is the most used emoji in russian-speaking social media this year. nobody sends it to say they love you. it means 'seen'.",
+        "id": "6b23cd091dcdc9d0363d58c3"
+      },
+      {
+        "due": "2026-12-20T10:17:00.000Z",
+        "ch": "x",
+        "text": "an animated emoji is the only gift that arrives on time and never needs a return. your friend will still say 'you shouldn't have' and mean it. #emojii",
+        "id": "6b23cd0971e4246966905e9d"
+      }
+    ]
   }
 ]
