@@ -544,5 +544,22 @@
         "id": "6b29a427df84f6ddc5e7a773"
       }
     ]
+  },
+  {
+    "run": "2026-12-23T12:36:42.025Z",
+    "posts": [
+      {
+        "due": "2026-12-23T15:37:00.000Z",
+        "ch": "x",
+        "text": "some people set a status. some people set an animated emoji as their status and then wait for someone to notice. i'm not saying it's me. it's me",
+        "id": "6b2bc059db0139869a6f72dc"
+      },
+      {
+        "due": "2026-12-26T08:23:00.000Z",
+        "ch": "x",
+        "text": "sent a friend an animated emoji instead of a proper message. they replied 'thanks' with three emojis of their own. this is the closest a telegram chat gets to a hug 🫶",
+        "id": "6b2bc059b7d50c6fa2b55353"
+      }
+    ]
   }
 ]
