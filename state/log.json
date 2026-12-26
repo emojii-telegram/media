@@ -583,5 +583,22 @@
         "id": "6b2e626673b72b98a4ab1e0f"
       }
     ]
+  },
+  {
+    "run": "2026-12-26T11:53:08.345Z",
+    "posts": [
+      {
+        "due": "2026-12-26T15:30:00.000Z",
+        "ch": "x",
+        "text": "my telegram status is an animated emoji and somehow that's the most personality i've shown all week 🫠",
+        "id": "6b2faaa49150bd720aa962f9"
+      },
+      {
+        "due": "2026-12-29T17:23:00.000Z",
+        "ch": "x",
+        "text": "sent a friend an animated emoji as a gift. they replied with one back. we have now communicated fully and nothing else needs saying",
+        "id": "6b2faaa420526577bbc3e868"
+      }
+    ]
   }
 ]
