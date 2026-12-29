@@ -1,20 +1,13 @@
 // Cloud daily job (GitHub Actions): keeps the Buffer queue filled a few days ahead without the Mac.
 // TikTok: 2 videos/day at 13:00 and 19:00 MSK from the pre-hosted backlog (agent/backlog.json), published automatically.
-// X: 1 text post/day; Claude picks the time (10:00–22:00 MSK). Titles, hashtags, X posts: ONE short `claude -p --model haiku` call
-// that uses state/trends.json (refreshed twice a day by trends.mjs); called only when there is something to plan.
+// X: 1 text post/day; Claude picks the time (10:00–22:00 MSK). Titles, hashtags, X posts: one `claude -p` call (copy.mjs),
+// made only when there is something to plan.
 // Env: BUFFER_API_KEY, CLAUDE_CODE_OAUTH_TOKEN, NOTIFY_BOT_TOKEN + NOTIFY_CHAT_ID (optional: warnings to Telegram).
 // Usage: node agent/daily.mjs [--dry]
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
-
-// claude CLI is installed only when it is actually needed (saves CI time on idle runs)
-function claude(args, opts) {
-  try { execFileSync('claude', ['--version'], { stdio: 'ignore' }); }
-  catch { execFileSync('npm', ['install', '-g', '--silent', '@anthropic-ai/claude-code'], { stdio: 'inherit' }); }
-  return execFileSync('claude', args, opts);
-}
+import { writeCopy } from './copy.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dry = process.argv.includes('--dry');
@@ -79,24 +72,10 @@ for (const s of slots) {
 console.log(`today ${today}: scheduled ${scheduled.length}, planning ${plan.length} (tiktok ${plan.filter((p) => p.video).length}, x ${plan.filter((p) => !p.video).length})`);
 if (!plan.length) process.exit(0);
 
-// copy for all planned posts in one short Claude call
+// copy for all planned posts in one Claude call (agent/copy.mjs); past X posts are passed in so jokes don't repeat
 const tt = plan.filter((p) => p.video), xs = plan.filter((p) => !p.video);
-const dow = (d) => ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][new Date(`${d}T12:00:00Z`).getUTCDay()];
-const ask = `SMM бренда Emojii (Telegram Mini App @emojii_robot: анимированные эмодзи для статуса и подарков друзьям).
-Верни ТОЛЬКО JSON без пояснений: {"tiktok":[{"title":"","text":""}],"x":[{"time":"HH:MM","text":""}]}
-tiktok — ${tt.length} шт., ПО-РУССКИ, для роликов с текстом в кадре:
-${tt.map((p, i) => `${i + 1}. ${p.video.overlay}`).join('\n') || '(нет)'}
- title: хук до 90 симв. (интрига/боль/«отметь того, кто…»/вопрос), не копируй текст кадра, 1–2 эмодзи;
- text: вопрос для комментов + 5–7 хэштегов (#рекомендации #юмор #мем #pov + #telegram #телеграм #эмодзи #статус), всегда #emojii.
-x — ${xs.length} шт., НА АНГЛИЙСКОМ, для дней: ${xs.map((p) => `${p.day} (${dow(p.day)})`).join(', ') || '(нет)'}
- text: до 240 симв., смешная мысль про жизнь в Telegram, эмодзи-статусы, подарки эмодзи; стиль аккаунта Telegram в X: сухая ирония,
- строчные ок, без «!», эмодзи 0–1, 0–1 хэштег, без @ и ссылок, не про Дурова.
- time: время публикации по Москве ${X_WINDOW.join('–')}, когда этот пост лучше зайдёт (учти день недели и тон), не круглое.
-${trends ? `Тренды (${trends.updated.slice(0, 10)}), используй где уместно: ${JSON.stringify({ ...trends, updated: undefined })}\n` : ''}Запрещено: деньги, цены, Stars, TON, заработок, инвестиции, «редкость = ценность», рандом, ставки, розыгрыши, школа, дети,
-реальные люди и бренды, цитаты песен, обманный кликбейт.`;
-const out = claude(['-p', ask, '--model', 'haiku', '--max-turns', '1', '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}'],
-  { cwd: ROOT, encoding: 'utf8', timeout: 300000, stdio: ['ignore', 'pipe', 'inherit'] });
-const copy = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1));
+const history = read('state/log.json', []).flatMap((r) => r.posts).filter((p) => p.ch === 'x').map((p) => p.text);
+const copy = await writeCopy({ tiktok: tt.map((p) => p.video), xDays: xs.map((p) => p.day), history, trends, window: X_WINDOW });
 
 // X time from Claude, clamped to the window and at least 30 min from now; otherwise a random good slot
 function xDue(day, hm) {
@@ -111,8 +90,8 @@ const log = [];
 for (const p of plan) {
   const input = p.video
     ? (() => { const c = (copy.tiktok || [])[ti++] || {}; return { channelId: tiktok.id, text: `${c.title || p.video.overlay}\n\n${c.text || '#emojii #telegram #эмодзи #pov'}`,
-        assets: [{ video: { url: p.video.url, metadata: { thumbnailOffset: 2500 } } }] }; })()
-    : (() => { const c = (copy.x || [])[xi++] || {}; p.due = xDue(p.day, c.time); return { channelId: x.id, text: typeof c === 'string' ? c : c.text, assets: [] }; })();
+        assets: [{ video: { url: p.video.url, metadata: { thumbnailOffset: p.video.lang === 'en' ? 1100 : 2500 } } }] }; })()
+    : (() => { const c = (copy.x || [])[xi++] || {}; p.due = xDue(p.day, c.time); return { channelId: x.id, text: c.text, assets: [] }; })();
   if (!input.text) continue;
   const entry = { due: p.due.toISOString(), ch: p.ch, video: p.video?.name, text: input.text };
   if (!dry) {
@@ -131,5 +110,8 @@ if (!dry) {
 }
 const left = backlog.filter((b) => !posted.videos.includes(b.name)).length;
 if (left <= 6) await notify(`⚠️ Emojii: готовых роликов для TikTok осталось ${left}. Откройте Mac — агент отрендерит новые (agent/ctl.sh run).`);
+// spicy posts go out on their own: show them to the owner while there is still time to delete one in Buffer
+const spicy = log.filter((e) => e.ch === 'x' && e.id);
+if (spicy.length) await notify(`🌶 В очереди X (не нравится — удалите в Buffer):\n\n${spicy.map((e) => `${new Date(Date.parse(e.due) + 3 * 3600e3).toISOString().slice(5, 16).replace('T', ' ')} МСК\n${e.text}`).join('\n\n')}`);
 const errors = log.filter((e) => e.error);
 if (errors.length) await notify(`⚠️ Emojii: Buffer не принял ${errors.length} пост(а): ${errors[0].error}`);
