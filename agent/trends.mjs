@@ -10,10 +10,10 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 try { execFileSync('claude', ['--version'], { stdio: 'ignore' }); }
 catch { execFileSync('npm', ['install', '-g', '--silent', '@anthropic-ai/claude-code'], { stdio: 'inherit' }); }
 
-const ask = `Сделай 2–3 поиска WebSearch: тренды TikTok в России на этой неделе (форматы, мемы, хэштеги) и
+const ask = `Сделай 2–3 поиска WebSearch: англоязычные тренды TikTok на этой неделе (форматы, мемы, хэштеги) и
 что сейчас обсуждают в X про Telegram / мессенджеры / эмодзи. Сегодня ${new Date().toISOString().slice(0, 10)}.
 Верни ТОЛЬКО компактный JSON (без пояснений):
-{"tiktok_hashtags":["до 8 трендовых русскоязычных хэштегов"],"tiktok_formats":["до 4 трендовых форматов/мемов одной фразой"],
+{"tiktok_hashtags":["до 8 трендовых англоязычных хэштегов"],"tiktok_formats":["до 4 трендовых форматов/мемов одной фразой"],
 "x_topics":["до 4 тем, о которых сейчас шутят в X, применимых к Telegram/эмодзи"],"tone":"1 фраза о тоне недели"}
 Пропусти всё про деньги, крипту, ставки, политику, трагедии, реальных людей и всё для детей.`;
 const out = execFileSync('claude', ['-p', ask, '--model', 'haiku', '--allowedTools', 'WebSearch', '--max-turns', '5',
