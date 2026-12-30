@@ -1,21 +1,17 @@
 {
-  "updated": "2026-12-30T13:05:30.023Z",
+  "updated": "2026-12-30T20:52:15.725Z",
   "tiktok_hashtags": [
-    "#fyp",
-    "#foryou",
-    "#viral",
-    "#trending",
     "#inthistown",
-    "#husshusshuss",
-    "#cybermonday",
-    "#tiktokshopholidayhaul"
+    "#husshusshuss"
   ],
   "tiktok_formats": [
-    "Doomsday movie interview meme",
-    "Losing our baby faces together",
-    "Tell me baby do you recognize me glow up",
-    "My Moon My Man couple montage"
+    "Doomsday movie interview meme (ведущий формат, по данным Virlo на 21 дек.)",
+    "\"Gojo Hollow Purple imaginary mass\" (аниме-мем, неделя 21–27 дек.)",
+    "\"Losing our baby faces together\" (ностальгия, видео с друзьями)",
+    "\"Tell me baby do you recognize me glow up\" (до/после, преображение)"
   ],
-  "x_topics": [],
-  "tone": "Ностальгичный праздничный настрой с самоиронией про конец света, без политики."
+  "x_topics": [
+    "Новый эмодзи, ставший вирусным в 2026 г. (пик в июле, к декабрю спад)"
+  ],
+  "tone": "Ироничный и ностальгично-мемный; хэштеги и часть трендов взяты из источников за разные недели, поэтому часть данных может быть неактуальна, а по X и Telegram подтверждена только одна тема."
 }
